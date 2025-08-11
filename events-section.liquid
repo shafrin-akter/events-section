@@ -1,0 +1,233 @@
+<!-- sections/event-cards.liquid -->
+
+<div class="event-section">
+  <div class="event-grid">
+    {% for event in section.blocks %}
+      {% assign image_url = event.settings.event-img | image_url: width: 800 %}
+
+      <div class="event-card">
+        <div 
+          style="
+            {% if event.settings.event-img != blank %}
+              background-image: url('{{ image_url }}');
+              background-size: cover;
+              background-position: center;
+            {% else %}
+              background-color: #8e8393;
+            {% endif %}
+          "
+          class="event-date">
+           <p> {{ event.settings.event_date }}</p>
+        </div>
+
+        <div class="event-info">
+          <div>
+            <div class="event-meta">
+              <span>Location</span>
+              <span>Time</span>
+            </div>
+            <h3>{{ event.settings.event_title }}</h3>
+            <p>{{ event.settings.event_description }}</p>
+          </div>
+          <a href="{{ event.settings.read_more_url }}" class="read-more">READ MORE</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="btn">
+    <a href="{{ section.settings.view_all_url }}">View All Events</a>
+  </div>
+</div>
+
+<style>
+  .event-section {
+    padding: 80px 0 0 0;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .event-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .event-card {
+    display: flex;
+    height: 309px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #F5F5F5;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+  }
+
+  .event-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .event-date {
+    width: 50%;
+    background-color: #9B93A3;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    padding: 2rem;
+    border-radius: 10px;
+  }
+
+ .event-date p {
+    font-size: 14px;
+    font-weight: 600;
+    background-color: #FFFFFFCC;
+    height: 33px;
+    padding: 4px 20px;
+    color: #000;
+    border-radius: 50px;
+}
+
+  .event-info {
+    width: 50%;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .event-meta {
+    display: flex;
+    gap: 84px;
+    font-size: 14px;
+    font-weight:600;
+    color: #333333;
+    margin-bottom: 0.25rem;
+  }
+
+  .event-info h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    margin-top: 20px;
+
+  }
+
+  .event-info p {
+    font-size: 14px;
+    margin-top: 20px;
+    color: #555;
+    line-height: 1.5;
+    
+  }
+
+  .read-more {
+    font-size: 16px;
+    color: black;
+    border-top: 1px solid #ddd;
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+    text-decoration: underline;
+    text-transform:uppercase;
+    display: inline-block;
+    
+  }
+  .read-more:hover{
+     text-decoration: underline;
+  }
+
+    @media (min-width: 768px) {
+    .event-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+  }
+    @media (max-width: 767px) {
+    .event-section {
+      padding: 20px;
+    }
+    .event-meta {
+        display: flex;
+        gap: 34px;
+        font-size: 11px;
+    }
+    .read-more {
+      font-size: 13px;
+      margin-top: -0.8rem;
+   }
+    .event-date p {
+        font-size: 11px;
+        height: 26px;
+        padding: 3px 12px;
+    }
+  .event-card {
+    display: flex;
+    height: 219px;
+  
+  }
+  .event-info p {
+    font-size: 12px;
+    margin-top: 7px;
+  }
+  .event-info h3 {
+    font-size: 14px;
+  }
+
+  
+</style>
+
+{% schema %}
+{
+  "name": "Events Section",
+  "settings": [
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "View All Events Button URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "event",
+      "name": "Event Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "event-img",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "event_date",
+          "label": "Event Date",
+          "default": "09 February 2024"
+        },
+        {
+          "type": "text",
+          "id": "event_title",
+          "label": "Event Title",
+          "default": "Event Title #1"
+        },
+        {
+          "type": "textarea",
+          "id": "event_description",
+          "label": "Event Description",
+          "default": "Lorem ipsum dolor sit amet..."
+        },
+        {
+          "type": "url",
+          "id": "read_more_url",
+          "label": "Read More URL"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Events Grid",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
